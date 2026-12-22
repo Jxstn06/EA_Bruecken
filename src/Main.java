@@ -20,7 +20,5 @@ public class Main
 
         Bridge bridge = new Bridge(bridgeIdentity, bridgeMaintenance, bridgeConstruction, dimension, geolocation);
         System.out.println(bridge);
-
-        /* HAllo */
     }
 }
