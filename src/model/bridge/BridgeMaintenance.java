@@ -5,6 +5,8 @@ import res.Strings;
 
 /**
  * @author Justin Luca Schmidt
+ * @FileName: BridgeMaintenance
+ * @Description: Die Klasse BridgeMaintenance faesst alle Wartungsinformationen einer Bruecke zsm.
  */
 public class BridgeMaintenance
 {

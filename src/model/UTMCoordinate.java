@@ -4,6 +4,8 @@ import res.Strings;
 
 /**
  * @author Justin Luca Schmidt
+ * @FileName: UTMCoordinate
+ * @Description: Die Klasse UTMCoordinate faesst x- und yKoordinaten zu einem UTMKoordinatensystem passendem Objekt um.
  */
 public class UTMCoordinate
 {

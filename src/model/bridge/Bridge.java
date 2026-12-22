@@ -6,6 +6,8 @@ import res.Strings;
 
 /**
  * @author Justin Luca Schmidt
+ * @FileName: Bridge
+ * @Description: Die vollstaendige Bruecken Klasse, um ein Objekt der Klasse: {@link Bridge} zu instanziieren.
  */
 public class Bridge
 {

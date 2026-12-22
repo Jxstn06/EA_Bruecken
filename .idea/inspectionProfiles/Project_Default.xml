@@ -3,7 +3,7 @@
     <option name="myName" value="Project Default" />
     <inspection_tool class="GroovyUnusedDeclaration" enabled="false" level="WARNING" enabled_by_default="false" />
     <inspection_tool class="JavadocDeclaration" enabled="true" level="WARNING" enabled_by_default="true">
-      <option name="ADDITIONAL_TAGS" value="precondition,postcondition" />
+      <option name="ADDITIONAL_TAGS" value="precondition,postcondition,FileName,Description,FileName:,Description:,unfinished:" />
     </inspection_tool>
     <inspection_tool class="SpellCheckingInspection" enabled="false" level="TYPO" enabled_by_default="false">
       <option name="processCode" value="true" />

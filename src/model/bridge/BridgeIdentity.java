@@ -5,8 +5,9 @@ import res.Strings;
 
 /**
  * @author Justin Luca Schmidt
- * <p>Unfinished!</!p>
- * BridgeNumber als eigene Klasse ergänzen, um primitive Obsession zu decken!
+ * @FileName: BridgeIdentity
+ * @Description: Die Klasse Bridgeidentity faesst alle Identifikationsinformationen einer Bruecke zsm.
+ * @unfinished: BridgeNumber als eigene Klasse, primitive Obsession!
  */
 public class BridgeIdentity
 {

@@ -6,8 +6,9 @@ import java.time.Year;
 
 /**
  * @author Justin Luca Schmidt
- * <p>Unfinished!</p>
- * Material Enums ergänzen!
+ * @FileName: BridgeConstruction
+ * @Description: Die Klasse BridgeConstruction faesst alle Konstruktions wichtigen Informationen einer Bruecke zsm.
+ * @unfinished: Material Class Enums!
  */
 public class BridgeConstruction
 {

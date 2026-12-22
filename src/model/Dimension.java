@@ -4,6 +4,8 @@ import res.Strings;
 
 /**
  * @author Justin Luca Schmidt
+ * @FileName: Dimension
+ * @Description: Die Klasse Dimensions faesst alle Dimensionsdetail eines Objekts zsm.
  */
 public class Dimension
 {
