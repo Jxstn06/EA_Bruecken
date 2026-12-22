@@ -1,4 +1,4 @@
-package model.Bridge;
+package model.bridge;
 
 import res.Strings;
 

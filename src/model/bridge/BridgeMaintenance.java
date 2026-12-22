@@ -1,4 +1,4 @@
-package model.Bridge;
+package model.bridge;
 
 import model.LoadIndex;
 import res.Strings;

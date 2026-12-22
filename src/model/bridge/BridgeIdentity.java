@@ -1,10 +1,12 @@
-package model.Bridge;
+package model.bridge;
 
 import model.SubStructureType;
 import res.Strings;
 
 /**
  * @author Justin Luca Schmidt
+ * <p>Unfinished!</!p>
+ * BridgeNumber als eigene Klasse ergänzen, um primitive Obsession zu decken!
  */
 public class BridgeIdentity
 {
