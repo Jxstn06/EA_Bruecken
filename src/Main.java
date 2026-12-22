@@ -1,16 +1,14 @@
-import model.Bridge;
-import model.BridgeIdentity;
-import model.Dimension;
-import model.SubStructureType;
+import model.FederalStates;
+import model.Geolocation;
+import model.UTMCoordinate;
 
 public class Main
 {
     public static void main(String[] args)
     {
-        /*----------- Tests -----------*/
-        Dimension dimension1 = new Dimension(15.4f,4.4f,67.76f);
-        System.out.println(dimension1);
-
-
+        /*----------- Testig area -----------*/
+        UTMCoordinate utmCoordinate = new UTMCoordinate(15, 30);
+        Geolocation geolocation = new Geolocation("Bremen", "Bremen", FederalStates.BREMEN, utmCoordinate);
+        System.out.println(geolocation);
     }
 }

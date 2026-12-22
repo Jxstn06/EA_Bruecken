@@ -1,5 +1,6 @@
-package model;
+package model.Bridge;
 
+import model.LoadIndex;
 import res.Strings;
 
 /**
@@ -18,7 +19,7 @@ public class BridgeMaintenance
      * @precondition ---
      * @postcondition Es wird ein neues Objekt erstellt
      * @param conditionRating "Zustandsnote" aus der CSV-Datei.
-     * @param loadIndex "Traglastindex" aus der CSV-Datei.
+     * @param loadIndex {@link LoadIndex} "Traglastindex" aus der CSV-Datei.
      * @param maintenanceDepot "Meisterei der Bruecke" aus der CSV-Datei.
      */
     public BridgeMaintenance(final Float conditionRating,

@@ -1,67 +1,70 @@
 package model;
 
+import res.FederalStatesResources;
+
 /**
- * Bildet die sechzehn Bundesländer Deutschlands ab. Jedes Bundesland wird über sein zweistelliges Kürzel identifiziert, wie es in der CSV-Datei verwendet wird.
- * @precondition keine.
- * @postcondition jede Konstante besitzt ein nicht leeres, eindeutiges Kürzel.
+ * @author Justin Luca Schmidt
  */
 public enum FederalStates
 {
-    BADEN_WUERTTEMBERG ( "BW" ),
-    BAYERN ( "BY" ),
-    BERLIN ( "BE" ),
-    BRANDENBURG ( "BB" ),
-    BREMEN ( "HB" ),
-    HAMBURG ( "HH" ),
-    HESSEN ( "HE" ),
-    MECKLENBURG_VORPOMMERN ( "MV" ),
-    NIEDERSACHSEN ( "NI" ),
-    NORDRHEIN_WESTFALEN ( "NW" ),
-    RHEINLAND_PFALZ ( "RP" ),
-    SAARLAND ( "SL" ),
-    SACHSEN ( "SN" ),
-    SACHSEN_ANHALT ( "ST" ),
-    SCHLESWIG_HOLSTEIN ( "SH" ),
-    THUERINGEN ( "TH" );
+    BADEN_WUERTTEMBERG(FederalStatesResources.BADEN_WUERTTEMBERG),
+    BAYERN(FederalStatesResources.BAYERN),
+    BERLIN(FederalStatesResources.BERLIN),
+    BRANDENBURG(FederalStatesResources.BRANDENBURG),
+    BREMEN(FederalStatesResources.BREMEN),
+    HAMBURG(FederalStatesResources.HAMBURG),
+    HESSEN(FederalStatesResources.HESSEN),
+    MECKLENBURG_VORPOMMERN(FederalStatesResources.MECKLENBURG_VORPOMMERN),
+    NIEDERSACHSEN(FederalStatesResources.NIEDERSACHSEN),
+    NORDRHEIN_WESTFALEN(FederalStatesResources.NORDRHEIN_WESTFALEN),
+    RHEINLAND_PFALZ(FederalStatesResources.RHEINLAND_PFALZ),
+    SAARLAND(FederalStatesResources.SAARLAND),
+    SACHSEN(FederalStatesResources.SACHSEN),
+    SACHSEN_ANHALT(FederalStatesResources.SACHSEN_ANHALT),
+    SCHLESWIG_HOLSTEIN(FederalStatesResources.SCHLESWIG_HOLSTEIN),
+    THUERINGEN(FederalStatesResources.THUERINGEN),
+    UNKNOWN(FederalStatesResources.UNKNOWN);
+
+    /** Exaktes CSV-Label dieser Konstante. Nach der Konstruktion nie null. */
+    private final String label;
 
     /**
-     * Zweistelliges Kürzel des Bundeslandes, wie es in der CSV-Datei steht.
+     * Erzeugt eine Konstante des CSV-Labels
+     * <p>
+     * @precondition Label darf nicht null sein.
+     * @postcondition getLabel() liefert das uebergebene Label.
+     * @param label das CSV-Label dieser Konstante
      */
-    private final String code;
-
-    /**
-     * @precondition code darf nicht null sein.
-     * @postcondition das Kürzel ist gespeichert.
-     *
-     * @param code zweistelliges Kürzel des Bundeslandes
-     */
-    FederalStates ( final String code )
+    FederalStates(final String label)
     {
-        this.code = code;
-    }
-
-    public String getCode ( )
-    {
-        return this.code;
+        this.label = label;
     }
 
     /**
-     * @precondition code darf null oder leer sein.
-     * @postcondition liefert das Bundesland mit dem passenden Kürzel oder null, wenn kein Bundesland passt.
-     * Bewusst nicht geprüft: Das Kürzel wird weder gekürzt noch in Großbuchstaben umgewandelt. Das übernimmt der Controller.
-     *
-     * @param code das zu suchende zweistellige Kürzel
-     * @return das passende Bundesland oder null
+     * Sucht die Konstante, deren CSV-Label uebergebenden Text entspricht.
+     * <p>
+     * @precondition Label darf nicht null sein.
+     * @postcondition liefert die passende Konstante zurück, sonst UNKNOWN.
+     * @param label der Rohtext aus der CSV-Datei
+     * @return die passende Konstante oder UNKNOWN
      */
-    public static FederalStates findByCode ( final String code )
+    public static FederalStates findByLabel(final String label)
     {
-        for (final FederalStates federalState : FederalStates.values())
+        final String trimmedLabel = label.trim();
+        for ( final FederalStates candidate : FederalStates.values() )
         {
-            if (federalState.getCode().equals(code))
+            if ( candidate.getLabel().equals(trimmedLabel) )
             {
-                return federalState;
+                return candidate;
             }
         }
-        return null;
+        return UNKNOWN;
+    }
+
+    /*----------- Getter -----------*/
+
+    public String getLabel ( )
+    {
+        return this.label;
     }
 }

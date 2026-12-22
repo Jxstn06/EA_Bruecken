@@ -1,5 +1,6 @@
-package model;
+package model.Bridge;
 
+import model.SubStructureType;
 import res.Strings;
 
 /**
@@ -19,7 +20,7 @@ public class BridgeIdentity
      * @postcondition Es wird ein neues Objekt erstellt.
      * @param name "Bauwerks Name" aus der CSV Datei.
      * @param bridgeNumber "Bauwerksnummer" aus der CSV Datei.
-     * @param subStructureType "Teilbauwerksart" aus der CSV Datei
+     * @param subStructureType {@link SubStructureType} "Teilbauwerksart" aus der CSV Datei
      */
     public BridgeIdentity(final String name,
                    final String bridgeNumber,

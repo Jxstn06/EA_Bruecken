@@ -1,4 +1,4 @@
-package model;
+package model.Bridge;
 
 import res.Strings;
 
@@ -6,6 +6,8 @@ import java.time.Year;
 
 /**
  * @author Justin Luca Schmidt
+ * <p>Unfinished!</p>
+ * Material Enums ergänzen!
  */
 public class BridgeConstruction
 {
