@@ -1,24 +1,33 @@
-import model.*;
-import model.bridge.Bridge;
-import model.bridge.BridgeConstruction;
-import model.bridge.BridgeIdentity;
-import model.bridge.BridgeMaintenance;
+import controller.BridgeController;
+import controller.BridgeFactory;
+import res.Constants;
+import util.CsvFieldSplitter;
+import util.CsvLineReader;
+import view.BridgeConsoleView;
 
-import java.time.Year;
+import java.nio.file.Paths;
 
+/**
+ * @author Justin Luca Schmidt
+ * @FileName: Main
+ * @Description: Einstiegspunkt. Main delegiert nur, ohne Logik, Schleifen oder Verzweigungen.
+ */
 public class Main
 {
-    public static void main(String[] args)
+    /**
+     * Startet das Einlesen der Bruecken-Datei.
+     * <p>
+     * @precondition keine
+     * @postcondition Die Bruecken wurden eingelesen und auf der Konsole ausgegeben.
+     * @param arguments Kommandozeilenargumente (werden nicht benoetigt)
+     */
+    public static void main ( final String[] arguments )
     {
-        /*----------- Testig area -----------*/
-        UTMCoordinate utmCoordinate = new UTMCoordinate(15, 30);
-        Geolocation geolocation = new Geolocation("Bremen", "Bremen", FederalStates.BREMEN, utmCoordinate);
-        BridgeIdentity bridgeIdentity = new BridgeIdentity("KalsBruecke", "10119", SubStructureType.PLATTENBRUECKE);
-        BridgeMaintenance bridgeMaintenance = new BridgeMaintenance(2.0f, LoadIndex.LOAD_INDEX_I, "Meisterei der Teufel");
-        BridgeConstruction bridgeConstruction = new BridgeConstruction(Year.of(2026), Year.of(2026), "Stahl", "UNKNOWN");
-        Dimension dimension = new Dimension(15.4f, 4.4f, 67.76f);
-
-        Bridge bridge = new Bridge(bridgeIdentity, bridgeMaintenance, bridgeConstruction, dimension, geolocation);
-        System.out.println(bridge);
+        final BridgeController bridgeController = new BridgeController(
+                new CsvLineReader(),
+                new CsvFieldSplitter(),
+                new BridgeFactory(),
+                new BridgeConsoleView());
+        bridgeController.loadAndReport(Paths.get(Constants.CSV_PATH));
     }
 }

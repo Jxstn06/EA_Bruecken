@@ -10,5 +10,6 @@ public interface LoadIndexResources
     String LOAD_INDEX_III     = "III";
     String LOAD_INDEX_IV      = "IV";
     String LOAD_INDEX_V       = "V";
+    String LOAD_INDEX_GR      = "<GR";
     String LOAD_INDEX_UNKNOWN = "UNKNOWN";
 }

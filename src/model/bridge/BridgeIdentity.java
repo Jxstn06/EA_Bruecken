@@ -12,22 +12,12 @@ import res.Strings;
 public class BridgeIdentity
 {
     private final String name;
-    private final String bridgeNumber;
+    private final BridgeNumber bridgeNumber;
     private final SubStructureType subStructureType;
 
-
-    /**
-     * Erstellt ein neues Objekt der Klasse {@link BridgeIdentity}
-     * <p>
-     * @precondition ---
-     * @postcondition Es wird ein neues Objekt erstellt.
-     * @param name "Bauwerks Name" aus der CSV Datei.
-     * @param bridgeNumber "Bauwerksnummer" aus der CSV Datei.
-     * @param subStructureType {@link SubStructureType} "Teilbauwerksart" aus der CSV Datei
-     */
-    public BridgeIdentity(final String name,
-                   final String bridgeNumber,
-                   final SubStructureType subStructureType)
+    public BridgeIdentity ( final String name,
+                            final BridgeNumber bridgeNumber,
+                            final SubStructureType subStructureType )
     {
         this.name             = name;
         this.bridgeNumber     = bridgeNumber;
@@ -58,7 +48,7 @@ public class BridgeIdentity
         return this.name;
     }
 
-    public String getBridgeNumber()
+    public BridgeNumber getBridgeNumber ( )
     {
         return this.bridgeNumber;
     }
