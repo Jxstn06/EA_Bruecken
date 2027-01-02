@@ -1,6 +1,8 @@
 package res;
 
-
+/**
+ * @unfinished: Cleanup
+ */
 public interface Strings
 {
     /*----------- Stringsformate fuer die Konsolenausgabe -----------*/
