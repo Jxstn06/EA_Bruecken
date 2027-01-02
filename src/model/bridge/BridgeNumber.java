@@ -1,78 +1,44 @@
 package model.bridge;
 
-import res.Strings;
-
-import java.util.Objects;
+import res.Constants;
 
 /**
  * @author Justin Luca Schmidt
  * @FileName: BridgeNumber
- * @Description: Value-Objekt fuer die Bauwerksnummer einer Bruecke. Kapselt die CSV-Spalte "Bauwerksnummer".
+ * @Description: Bauwerksnummer einer Bruecke. Eine gueltige Nummer hat genau sieben Stellen.
  */
 public class BridgeNumber
 {
-    private final String value;
+    private final int bridgeNumber;
 
     /**
-     * Erstellt eine neue Bauwerksnummer.
+     * Erstellt eine Bauwerksnummer.
      * <p>
-     * @precondition value darf nicht null sein und nicht nur aus Leerzeichen bestehen.
-     * @postcondition Die Nummer ist ohne umgebende Leerzeichen gespeichert.
-     * @deliberate-omission Es wird nicht geprueft, ob der Text nur aus Ziffern besteht. Das ist Teilaufgabe 2.
-     * @param value die Bauwerksnummer aus der CSV-Datei
-     * @throws IllegalArgumentException falls value leer ist
+     * @precondition bridgeNumber liegt zwischen MIN_BRIDGE_NUMBER und MAX_BRIDGE_NUMBER.
+     * @postcondition Die Nummer ist gespeichert und kann nicht veraendert werden.
+     * @param bridgeNumber die siebenstellige Bauwerksnummer
+     * @throws IllegalArgumentException falls bridgeNumber nicht sieben Stellen hat
      */
-    public BridgeNumber ( final String value )
+    public BridgeNumber ( final int bridgeNumber )
     {
-        Objects.requireNonNull(value, Strings.MESSAGE_BRIDGE_NUMBER_NULL);
-        final String trimmedValue = value.trim();
-        if (trimmedValue.isEmpty())
+        if (bridgeNumber < Constants.MIN_BRIDGE_NUMBER || bridgeNumber > Constants.MAX_BRIDGE_NUMBER)
         {
-            throw new IllegalArgumentException(Strings.MESSAGE_BRIDGE_NUMBER_EMPTY);
+            throw new IllegalArgumentException(String.valueOf(bridgeNumber));
         }
-        this.value = trimmedValue;
+
+        this.bridgeNumber = bridgeNumber;
     }
 
-    /**
-     * Vergleicht zwei Bauwerksnummern anhand ihres Textes.
-     * <p>
-     * @precondition keine
-     * @postcondition Liefert true genau dann, wenn otherObject eine BridgeNumber mit gleichem Text ist.
-     * @param otherObject das Vergleichsobjekt
-     * @return true bei gleicher Nummer, sonst false
-     */
-    @Override
-    public boolean equals ( final Object otherObject )
-    {
-        if (this == otherObject)
-        {
-            return true;
-        }
-        if (!(otherObject instanceof BridgeNumber))
-        {
-            return false;
-        }
-        final BridgeNumber otherNumber = (BridgeNumber) otherObject;
-        return this.value.equals(otherNumber.value);
-    }
-
-    /**
-     * Gibt die Bauwerksnummer als Text zurueck.
-     * <p>
-     * @precondition keine
-     * @postcondition Liefert den gespeicherten Text.
-     * @return die Bauwerksnummer
-     */
     @Override
     public String toString ( )
     {
-        return this.value;
+        return String.format(Constants.BRIDGE_NUMBER_FORMAT, this.bridgeNumber);
     }
 
     /*----------- Getter -----------*/
 
-    public String getValue ( )
+    public int getBridgeNumber ( )
     {
-        return this.value;
+        return this.bridgeNumber;
     }
 }

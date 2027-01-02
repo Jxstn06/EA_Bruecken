@@ -17,8 +17,8 @@ public class UTMCoordinate
      * <p>
      * @precondition ---
      * @postcondition Es wird ein neues Objekt erstellt.
-     * @param northing "X Koordinate" aus der CSV-Datei.
-     * @param easting "Y Koordinate" aus der CSV-Datei.
+     * @param northing "Y Koordinate" aus der CSV-Datei.
+     * @param easting "X Koordinate" aus der CSV-Datei.
      */
     public UTMCoordinate(final double northing,
                          final double easting)
@@ -30,7 +30,7 @@ public class UTMCoordinate
     /**
      * Gibt einen String mit den UTMKoordinaten Details der Bruecke zurueck.
      * <p>
-     * Das Format lautet: "X Koordinate | Y Koordinate"
+     * Das Format lautet: "Y Koordinate | X Koordinate"
      * @precondition keine
      * @postcondition Ein String Objekt wird erzeugt
      * @return String-Darstellung der UTMCoordinate

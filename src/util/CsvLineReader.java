@@ -29,8 +29,8 @@ public class CsvLineReader
      */
     public List<String> readLines(final Path path, final Charset charset) throws IOException
     {
-        Objects.requireNonNull(path, Strings.MESSAGE_PATH_NULL);
-        Objects.requireNonNull(charset, Strings.MESSAGE_CHARSET_NULL);
+        Objects.requireNonNull(path, Strings.MESSAGE_PATH_MUST_NOT_BE_NULL);
+        Objects.requireNonNull(charset, Strings.MESSAGE_CHARSET_MUST_NOT_BE_NULL);
 
         try (Stream<String> lines = Files.lines(path, charset))
         {

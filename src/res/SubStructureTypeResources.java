@@ -47,5 +47,6 @@ public interface SubStructureTypeResources
     String BEHELFSBRUECKE_ALS_WALZTRAEGERBRUECKE = "Behelfsbrücke als Walzträgerbrücke";
     String TRANSPORTBRUECKE_FUER_ROHRLEITUNGEN = "Transportbrücke für Rohrleitungen";
     String BRUECKE = "Brücke";
+    String BRUECKE_MIT_EINER_SPEZIELLEN_RAHMENKONSTRUKTIONEN = "Brücke mit einer speziellen Rahmenkonstruktionen";
     String UNKNOWN = "Unbekannt";
 }

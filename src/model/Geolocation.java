@@ -5,7 +5,8 @@ import res.Strings;
 /**
  * @author Justin Luca Schmidt
  * @FileName: Geolocation
- * @Description: Die Klasse Geolocation faesst alle geografischen Details eines Objekts da, um seine genau Position zu bestimmen.
+ * @Description: Die Klasse Geolocation faesst alle geografischen Details eines Objekts zusammen,
+ *               um seine genaue Position zu bestimmen.
  */
 public class Geolocation
 {
